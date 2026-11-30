@@ -29,11 +29,11 @@ MSG_FORMAT = "<BBbq"
 GS_MSG_BUTTON = 1
 GS_MSG_TWEAK = 2
 
-DEFAULT_SOCKET_PATH = "/run/gatorstomp/orchestrator.sock"
+DEFAULT_SOCKET_PATH = "/tmp/gs_demo/gs.sock"
 
 # Input devices take their names from the overlay nodes
 CONTROLS_DEVICE = "gatorstomp-controls"
-ENCODER_DEVICE = "gatorstomp-encoder-0"
+ENCODER_DEVICES = ["gatorstomp-encoder-0", "gatorstomp-encoder-1", "gatorstomp-encoder-2", "gatorstomp-encoder-3"]
 
 # struct input_event on 64 bit Linux: seconds, microseconds, type, code, value
 EVENT_FORMAT = "llHHi"
@@ -55,27 +55,6 @@ ENCODER_PUSH = 0x2C0
 # EVIOCGKEY asks the kernel which keys are held down right now, as a bitmap
 KEY_BITMAP_SIZE = 96
 EVIOCGKEY = (2 << 30) | (KEY_BITMAP_SIZE << 16) | (ord("E") << 8) | 0x18
-
-ENCODER_ID = 0
-
-# Only used when decoding with gpiod.
-# The main GPIO0 controller, found by label because its gpiochip number can change.
-GPIO0_LABEL = "600000.gpio"
-
-# Encoder 0 pins on GPIO0
-ENCODER_A = 53
-ENCODER_B = 49
-
-# Change to -1 if turning the knob clockwise sends -1 when decoding with gpiod
-DIRECTION = 1
-
-# Quadrature decoding: index is (previous state << 2) | new state, where a state is (A << 1) | B.
-# A valid step is +1 or -1, and anything else (no change or a skipped state) is 0.
-STEP = [0, -1, 1, 0, 1, 0, 0, -1, -1, 0, 0, 1, 0, 1, -1, 0]
-
-# With the pull ups, both contacts are open (A and B high) when the knob rests in a detent
-REST_STATE = 0b11
-
 
 def find_device(name):
     for path in sorted(glob.glob("/sys/class/input/event*/device/name")):
@@ -100,11 +79,7 @@ def read_event(fd):
 def held_keys(fd):
     bitmap = fcntl.ioctl(fd, EVIOCGKEY, bytes(KEY_BITMAP_SIZE))
     return lambda code: 1 if bitmap[code // 8] & (1 << (code % 8)) else 0
-
-
-def send_tweak(sock, value):
-    sock.send(pack(GS_MSG_TWEAK, ENCODER_ID, value))
-    print(f"Sent TWEAK id={ENCODER_ID} value={value:+d}")
+    
 
 
 def handle_key(sock, fd):
@@ -119,78 +94,27 @@ def handle_key(sock, fd):
         sock.send(pack(GS_MSG_BUTTON, switch_id, value))
         print(f"Sent BUTTON id={switch_id} value={value} ({'pressed' if value else 'released'})")
     elif code == ENCODER_PUSH:
-        print(f"Encoder {ENCODER_ID} push {'pressed' if value else 'released'} (not sent, no message type yet)")
+        print(f"Encoder push {'pressed' if value else 'released'} (not sent, no message type yet)")
 
 
 class KernelEncoder:
     # Reads encoder clicks from the rotary-encoder driver's input device
 
-    def __init__(self, device):
+    def __init__(self, device, id):
         self.fd = os.open(device, os.O_RDONLY)
         self.description = f"read from the rotary-encoder driver ({device})"
+        self.id = id
 
     def handle(self, sock):
         event_type, code, value = read_event(self.fd)
 
         # Skip sync events. The driver reports one event of +1 or -1 per click.
         if event_type == EV_REL and code == REL_DIAL:
-            send_tweak(sock, value)
+            sock.send(pack(GS_MSG_TWEAK, self.id, value))
+            print(f"Sent TWEAK id={self.id} value={value:+d}")
 
     def close(self):
         os.close(self.fd)
-
-
-class GpiodEncoder:
-    # Reads the encoder's A and B pins with gpiod and decodes the clicks in Python
-
-    def __init__(self):
-        # Imported here so gpiod is only needed on kernels without the rotary-encoder driver
-        import gpiod
-        from gpiod.line import Direction, Edge, Value
-
-        settings = gpiod.LineSettings(direction=Direction.INPUT, edge_detection=Edge.BOTH)
-        config = {(ENCODER_A, ENCODER_B): settings}
-        self.request = gpiod.request_lines(self.find_chip(gpiod), consumer="gatorstomp-encoder", config=config)
-
-        self.fd = self.request.fd
-        self.description = "no rotary-encoder driver, decoding A and B with gpiod"
-
-        self.a = 1 if self.request.get_value(ENCODER_A) == Value.ACTIVE else 0
-        self.b = 1 if self.request.get_value(ENCODER_B) == Value.ACTIVE else 0
-        self.count = 0
-
-    @staticmethod
-    def find_chip(gpiod):
-        for path in sorted(glob.glob("/dev/gpiochip*")):
-            with gpiod.Chip(path) as chip:
-                if chip.get_info().label == GPIO0_LABEL:
-                    return path
-        raise RuntimeError(f"No GPIO chip with label {GPIO0_LABEL}")
-
-    def handle(self, sock):
-        for event in self.request.read_edge_events():
-            previous = (self.a << 1) | self.b
-
-            level = 1 if event.event_type == event.Type.RISING_EDGE else 0
-            if event.line_offset == ENCODER_A:
-                self.a = level
-            else:
-                self.b = level
-
-            state = (self.a << 1) | self.b
-            self.count += STEP[(previous << 2) | state]
-
-            # Contact bounce moves back and forth between two states, so it cancels out in count.
-            # One click is a full cycle of 4 steps, and it is only reported once the knob
-            # settles back in the click.
-            if state == REST_STATE:
-                if abs(self.count) >= 2:
-                    send_tweak(sock, DIRECTION if self.count > 0 else -DIRECTION)
-                self.count = 0
-
-    def close(self):
-        self.request.release()
-
 
 def main():
     path = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_SOCKET_PATH
@@ -201,8 +125,8 @@ def main():
         return
 
     # Use the kernel driver when the encoder has its own input device, otherwise fall back to gpiod
-    encoder_device = find_device(ENCODER_DEVICE)
-    encoder = KernelEncoder(encoder_device) if encoder_device else GpiodEncoder()
+    encoder_devices = [find_device(device) for device in ENCODER_DEVICES]
+    encoders = [KernelEncoder(encoder_devices[i], i) for i in range(len(encoder_devices))]
 
     key_fd = os.open(controls, os.O_RDONLY)
 
@@ -215,27 +139,25 @@ def main():
                 print("Is the mock listener running with the same path?")
                 return
 
-            # Like the real input service, report the foot switch state on connect.
-            # Only foot switch 0 is wired so far.
-            is_held = held_keys(key_fd)
-            sock.send(pack(GS_MSG_BUTTON, 0, is_held(BTN_0)))
-
-            print(f"Encoder {ENCODER_ID}: {encoder.description}")
+            for encoder in encoders:
+                print(f"Encoder {encoder.id}: {encoder.description}")
             print(f"Connected to {path}, press the foot switch or turn the knob (Ctrl+C to stop)")
 
             try:
                 while True:
                     # Wait until the foot switch or the encoder has something to read
-                    ready, _, _ = select.select([key_fd, encoder.fd], [], [])
+                    ready, _, _ = select.select([key_fd] + [encoder.fd for encoder in encoders], [], [])
                     if key_fd in ready:
                         handle_key(sock, key_fd)
-                    if encoder.fd in ready:
-                        encoder.handle(sock)
+                    for encoder in encoders:
+                        if encoder.fd in ready:
+                            encoder.handle(sock)
             except ConnectionError:
                 print("Listener disconnected")
     finally:
         os.close(key_fd)
-        encoder.close()
+        for encoder in encoders:
+            encoder.close()
 
 
 if __name__ == "__main__":
