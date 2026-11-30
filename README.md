@@ -36,8 +36,10 @@ Follow the instructions in the sphinx documentation for [quickstart](https://cas
 - The Audio Orchestrator is defined and performs real time DSP using configurable and extendable effects
 - There is a fully defined API structure for controlling the Audio Orchestrator
 - There are scripts that send GPIO input to the Audio Orchestrator API
+- We are able to send both foot switch and rotary encoder inputs to the Audio Orchestrator API
 - There demo scripts for testing the entire system on PCs and the PocketBeagle2
 - There are scripts for simulating user input
+- There is a perfboard version of GatorStomp
 
 We are able to perform a full demo using the PocketBeagle2 and the DA7212 codec. This demo takes in an analog audio signal, performs live DSP using custom effects, and outputs an analog audio signal.
 
@@ -49,3 +51,4 @@ We are able to perform a full demo using the PocketBeagle2 and the DA7212 codec.
 - The audio orchestrator may take upwards of 100ms to terminate after buffers empty fully due to the monitor thread having a 100ms sleep
 - The OS does not start our systems at boot, they need to be started manually
 - Currently configuration of the DA7212 codec is done through a bash script, should be moved into the audio workers
+- Currently rotary encoder push buttons do not do anything and are not wired on the demo
