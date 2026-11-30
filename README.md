@@ -29,6 +29,10 @@ make html
 
 Follow the instructions in the sphinx documentation for [quickstart](https://casezumbrum.github.io/GatorStomp/quickstart.html).
 
+## Project Architecture
+
+![Project Architecture](docs/source/_static/images/architecture.png)
+
 ## Completed Work
 
 - There is a full OS image under the releases tab. This image has modules and drivers for all hardware needed for this project.
