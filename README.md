@@ -31,7 +31,7 @@ Follow the instructions in the sphinx documentation for [quickstart](https://cas
 
 ## Project Architecture
 
-![Project Architecture](docs/source/_static/images/architecture.png)
+![Project Architecture](docs/source/_static/images/architecture.jpg)
 
 ## Completed Work
 
