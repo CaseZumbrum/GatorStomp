@@ -46,7 +46,7 @@ int main(int argc, char **argv){
     AutoWahEffect wah(44100);
     unsigned int wah_index = a.register_transform(&wah);
 
-    a.set_active_transform(wah_index);
+    a.set_active_transform(pass_index);
 
     a.start();
     a.execution_thread.join();
