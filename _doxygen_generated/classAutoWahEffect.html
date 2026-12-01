@@ -1,0 +1,260 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class AutoWahEffect &mdash; GatorStomp 0.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/collapsible-lists/css/tree_view.css?v=a885cde7" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7026087e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/collapsible-lists/js/CollapsibleLists.compressed.js?v=73120307"></script>
+      <script src="../_static/collapsible-lists/js/apply-collapsible-lists.js?v=660e4f45"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class EchoEffect" href="classEchoEffect.html" />
+    <link rel="prev" title="Class Audio_Orchestrator" href="classAudio__Orchestrator.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            GatorStomp
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Quickstart:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../building.html">Building the C++ Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cross_compile.html">Cross Compilation and Script Execution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../yocto_setup.html">Setting up Yocto to work</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running_os.html">Connecting to the PocketBeagle 2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../codec.html">Audio Codec</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pocketbeagle2_pedal_controls.html">PocketBeagle 2 Foot Switch and Encoder</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools/mock_listener.html">Mock Orchestrator Listener</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools/wav-pcm.html">WAV to PCM conversion</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Demos:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../demos/audio_orchestrator_demos.html">Audio Orchestrator Demos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../demos/pocketbeagle2_button_demo.html">PocketBeagle 2 Button Demo</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Doxygen:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="doxygen.html">Doxygen Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="doxygen.html#class-hierarchy">Class Hierarchy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="doxygen.html#file-hierarchy">File Hierarchy</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="doxygen.html#full-api">Full API</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="doxygen.html#classes-and-structs">Classes and Structs</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="structAudioIOConfig.html">Struct AudioIOConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structClientThread.html">Struct ClientThread</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structgs__socket__msg.html">Struct gs_socket_msg</a></li>
+<li class="toctree-l4"><a class="reference internal" href="structProcessingState.html">Struct ProcessingState</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classAudio__Orchestrator.html">Class Audio_Orchestrator</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Class AutoWahEffect</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classEchoEffect.html">Class EchoEffect</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classEffect.html">Class Effect</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classIO__Controller.html">Class IO_Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="classPassthroughEffect.html">Class PassthroughEffect</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="doxygen.html#enums">Enums</a></li>
+<li class="toctree-l3"><a class="reference internal" href="doxygen.html#functions">Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="doxygen.html#variables">Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="doxygen.html#defines">Defines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="doxygen.html#typedefs">Typedefs</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">GatorStomp</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="doxygen.html">Doxygen Documentation</a></li>
+      <li class="breadcrumb-item active">Class AutoWahEffect</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/_doxygen_generated/classAutoWahEffect.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="class-autowaheffect">
+<span id="exhale-class-classautowaheffect"></span><h1>Class AutoWahEffect<a class="headerlink" href="#class-autowaheffect" title="Link to this heading"></a></h1>
+<ul class="simple">
+<li><p>Defined in <a class="reference internal" href="file_audio_orchestrator_effects_auto_wah_effect.h.html#file-audio-orchestrator-effects-auto-wah-effect-h"><span class="std std-ref">File auto_wah_effect.h</span></a></p></li>
+</ul>
+<section id="inheritance-relationships">
+<h2>Inheritance Relationships<a class="headerlink" href="#inheritance-relationships" title="Link to this heading"></a></h2>
+<section id="base-type">
+<h3>Base Type<a class="headerlink" href="#base-type" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">public</span> <span class="pre">Effect</span></code> (<a class="reference internal" href="classEffect.html#exhale-class-classeffect"><span class="std std-ref">Class Effect</span></a>)</p></li>
+</ul>
+</section>
+</section>
+<section id="class-documentation">
+<h2>Class Documentation<a class="headerlink" href="#class-documentation" title="Link to this heading"></a></h2>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv413AutoWahEffect">
+<span id="_CPPv313AutoWahEffect"></span><span id="_CPPv213AutoWahEffect"></span><span id="AutoWahEffect"></span><span class="target" id="classAutoWahEffect"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">AutoWahEffect</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="classEffect.html#_CPPv46Effect" title="Effect"><span class="n"><span class="pre">Effect</span></span></a><a class="headerlink" href="#_CPPv413AutoWahEffect" title="Link to this definition"></a><br /></dt>
+<dd><p>Class for the auto wah effect. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N13AutoWahEffect13AutoWahEffectEjfffffff">
+<span id="_CPPv3N13AutoWahEffect13AutoWahEffectEjfffffff"></span><span id="_CPPv2N13AutoWahEffect13AutoWahEffectEjfffffff"></span><span id="AutoWahEffect::AutoWahEffect__unsigned-i.float.float.float.float.float.float.float"></span><span class="target" id="classAutoWahEffect_1a62f31d9aaf947c7c174fb03c1ada4973"></span><span class="sig-name descname"><span class="n"><span class="pre">AutoWahEffect</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">sample_rate</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">44100</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">min_frequency</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">300.0f</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">max_frequency</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">2000.0f</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">rate</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">2.0f</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">resonance</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0.7f</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">sensitivity</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">2.0f</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">wet</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1.0f</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dry</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0.0f</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N13AutoWahEffect13AutoWahEffectEjfffffff" title="Link to this definition"></a><br /></dt>
+<dd><p>Constructor. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sample_rate</strong> – audio sample rate </p></li>
+<li><p><strong>min_frequency</strong> – minimum filter cutoff frequency </p></li>
+<li><p><strong>max_frequency</strong> – maximum filter cutoff frequency </p></li>
+<li><p><strong>rate</strong> – speed of the wah sweep in Hz </p></li>
+<li><p><strong>resonance</strong> – filter resonance </p></li>
+<li><p><strong>sensitivity</strong> – envelope sensitivity </p></li>
+<li><p><strong>wet</strong> – filtered signal volume </p></li>
+<li><p><strong>dry</strong> – original signal volume </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N13AutoWahEffect5resetEv">
+<span id="_CPPv3N13AutoWahEffect5resetEv"></span><span id="_CPPv2N13AutoWahEffect5resetEv"></span><span id="AutoWahEffect::reset"></span><span class="target" id="classAutoWahEffect_1a075e4c701d38026baf946fe0258972de"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reset</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N13AutoWahEffect5resetEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Reset filter and modulation state. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N13AutoWahEffect17set_min_frequencyEf">
+<span id="_CPPv3N13AutoWahEffect17set_min_frequencyEf"></span><span id="_CPPv2N13AutoWahEffect17set_min_frequencyEf"></span><span id="AutoWahEffect::set_min_frequency__float"></span><span class="target" id="classAutoWahEffect_1a8a91d7f1162d6bba5142a57421850cf3"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_min_frequency</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">frequency</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N13AutoWahEffect17set_min_frequencyEf" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N13AutoWahEffect17set_max_frequencyEf">
+<span id="_CPPv3N13AutoWahEffect17set_max_frequencyEf"></span><span id="_CPPv2N13AutoWahEffect17set_max_frequencyEf"></span><span id="AutoWahEffect::set_max_frequency__float"></span><span class="target" id="classAutoWahEffect_1aeba1972f4b5f0b38bfc5ccca3e68cd98"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_max_frequency</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">frequency</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N13AutoWahEffect17set_max_frequencyEf" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N13AutoWahEffect8set_rateEf">
+<span id="_CPPv3N13AutoWahEffect8set_rateEf"></span><span id="_CPPv2N13AutoWahEffect8set_rateEf"></span><span id="AutoWahEffect::set_rate__float"></span><span class="target" id="classAutoWahEffect_1a4ded86154a75e108c1f7d3dabec1fd69"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_rate</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">rate</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N13AutoWahEffect8set_rateEf" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N13AutoWahEffect13set_resonanceEf">
+<span id="_CPPv3N13AutoWahEffect13set_resonanceEf"></span><span id="_CPPv2N13AutoWahEffect13set_resonanceEf"></span><span id="AutoWahEffect::set_resonance__float"></span><span class="target" id="classAutoWahEffect_1ac357037e962010684a8364b587ef0117"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_resonance</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">resonance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N13AutoWahEffect13set_resonanceEf" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N13AutoWahEffect15set_sensitivityEf">
+<span id="_CPPv3N13AutoWahEffect15set_sensitivityEf"></span><span id="_CPPv2N13AutoWahEffect15set_sensitivityEf"></span><span id="AutoWahEffect::set_sensitivity__float"></span><span class="target" id="classAutoWahEffect_1ac3c2929ba86a310689ea550a97ae2ff0"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_sensitivity</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">sensitivity</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N13AutoWahEffect15set_sensitivityEf" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N13AutoWahEffect7set_wetEf">
+<span id="_CPPv3N13AutoWahEffect7set_wetEf"></span><span id="_CPPv2N13AutoWahEffect7set_wetEf"></span><span id="AutoWahEffect::set_wet__float"></span><span class="target" id="classAutoWahEffect_1affad62624cc78888c6121809ec56d5c1"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_wet</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">wet</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N13AutoWahEffect7set_wetEf" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N13AutoWahEffect7set_dryEf">
+<span id="_CPPv3N13AutoWahEffect7set_dryEf"></span><span id="_CPPv2N13AutoWahEffect7set_dryEf"></span><span id="AutoWahEffect::set_dry__float"></span><span class="target" id="classAutoWahEffect_1a7e643bc6947d5abc21716aff9a6350b7"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_dry</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dry</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N13AutoWahEffect7set_dryEf" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N13AutoWahEffect7processEP21orchestrator_buffer_tP21orchestrator_buffer_t">
+<span id="_CPPv3N13AutoWahEffect7processEP21orchestrator_buffer_tP21orchestrator_buffer_t"></span><span id="_CPPv2N13AutoWahEffect7processEP21orchestrator_buffer_tP21orchestrator_buffer_t"></span><span id="AutoWahEffect::process__orchestrator_buffer_tP.orchestrator_buffer_tP"></span><span class="target" id="classAutoWahEffect_1a8ff7def2a4aa51aff960c1a0bb506727"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">process</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="typedef_effect_8h_1a4a88e0daebf6b8fa2f5921547dcf30e8.html#_CPPv421orchestrator_buffer_t" title="orchestrator_buffer_t"><span class="n"><span class="pre">orchestrator_buffer_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">input</span></span>, <a class="reference internal" href="typedef_effect_8h_1a4a88e0daebf6b8fa2f5921547dcf30e8.html#_CPPv421orchestrator_buffer_t" title="orchestrator_buffer_t"><span class="n"><span class="pre">orchestrator_buffer_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">output</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N13AutoWahEffect7processEP21orchestrator_buffer_tP21orchestrator_buffer_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Process an audio buffer. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N13AutoWahEffect5tweakE7uint8_t6int8_t">
+<span id="_CPPv3N13AutoWahEffect5tweakE7uint8_t6int8_t"></span><span id="_CPPv2N13AutoWahEffect5tweakE7uint8_t6int8_t"></span><span id="AutoWahEffect::tweak__uint8_t.int8_t"></span><span class="target" id="classAutoWahEffect_1ae06fac78171d04f2903d741128a27c78"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">tweak</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">index</span></span>, <span class="n"><span class="pre">int8_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N13AutoWahEffect5tweakE7uint8_t6int8_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Tweaks effect parameters. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> – 0: min frequency 1: max frequency 2: sweep rate 3: resonance </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="classAudio__Orchestrator.html" class="btn btn-neutral float-left" title="Class Audio_Orchestrator" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="classEchoEffect.html" class="btn btn-neutral float-right" title="Class EchoEffect" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Case Zumbrum, Ajna Topic, Shan Sundal, Danush Singla.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

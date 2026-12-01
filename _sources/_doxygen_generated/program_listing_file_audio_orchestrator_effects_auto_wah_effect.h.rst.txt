@@ -1,0 +1,95 @@
+
+.. _program_listing_file_audio_orchestrator_effects_auto_wah_effect.h:
+
+Program Listing for File auto_wah_effect.h
+==========================================
+
+|exhale_lsh| :ref:`Return to documentation for file <file_audio_orchestrator_effects_auto_wah_effect.h>` (``audio_orchestrator/effects/auto_wah_effect.h``)
+
+.. |exhale_lsh| unicode:: U+021B0 .. UPWARDS ARROW WITH TIP LEFTWARDS
+
+.. code-block:: cpp
+
+   
+   
+   #pragma once
+   
+   #include <cstdint>
+   #include <cstddef>
+   #include <algorithm>
+   #include <cmath>
+   
+   #include "effect.h"
+   
+   class AutoWahEffect : public Effect {
+   public:
+       AutoWahEffect(
+           unsigned int sample_rate = 44100,
+           float min_frequency = 300.0f,
+           float max_frequency = 2000.0f,
+           float rate = 2.0f,
+           float resonance = 0.7f,
+           float sensitivity = 2.0f,
+           float wet = 1.0f,
+           float dry = 0.0f
+       );
+   
+       void reset();
+   
+       void set_min_frequency(float frequency);
+       void set_max_frequency(float frequency);
+       void set_rate(float rate);
+       void set_resonance(float resonance);
+       void set_sensitivity(float sensitivity);
+       void set_wet(float wet);
+       void set_dry(float dry);
+   
+       void process(
+           orchestrator_buffer_t* input,
+           orchestrator_buffer_t* output
+       ) override;
+   
+       void tweak(
+           uint8_t index,
+           int8_t value
+       ) override;
+   
+   private:
+       static constexpr size_t CHANNELS = 2;
+       static constexpr size_t BYTES_PER_SAMPLE = 3;
+       static constexpr size_t FRAME_BYTES =
+           CHANNELS * BYTES_PER_SAMPLE;
+   
+       unsigned int sample_rate;
+   
+       float min_frequency;
+       float max_frequency;
+       float rate;
+       float resonance;
+       float sensitivity;
+       float wet;
+       float dry;
+   
+       // LFO phase
+       float lfo_phase;
+   
+       // Envelope follower
+       float envelope[CHANNELS];
+   
+       // Envelope smoothing coefficients
+       float attack;
+       float release;
+   
+       // State-variable filter states
+       float low[CHANNELS];
+       float band[CHANNELS];
+   
+       int32_t decode_sample(const uint8_t* data) const;
+   
+       void encode_sample(
+           int32_t sample,
+           uint8_t* data
+       ) const;
+   
+       float calculate_cutoff(float input_level);
+   };
