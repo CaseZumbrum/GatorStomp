@@ -38,7 +38,7 @@ amixer cset name='Aux Volume' 90%
 
 # Route AUX left/right into the input mixers
 amixer cset name='Mixin Left Aux Left Switch' on
-amixer cset name='Mixin Right Aux Right Switch' on
+amixer cset name='Mixin Right Aux Right Switch' off
 amixer cset name='Mixin Right Mixin Left Switch' off
 amixer cset name="DAC Mono Switch" on
 
